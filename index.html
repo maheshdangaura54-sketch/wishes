@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दशहरा और नवरात्रि की शुभकामनाएं</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #8B0000, #B22222, #DC143C, #FF4500);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fireworks effect */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Flower effect */
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+            border: 2px solid #FFD700;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #FFD700;
+            background: linear-gradient(to right, #FFD700, #FFA500, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .image-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .image-container img {
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 3px solid #FFD700;
+        }
+
+        .image-container::before, .image-container::after {
+            content: "🪔";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: #FFD700;
+        }
+
+        .image-container::before {
+            left: 10%;
+        }
+
+        .image-container::after {
+            right: 10%;
+        }
+
+        .input-section {
+            margin: 20px 0;
+        }
+
+        .input-section p {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: 2px solid #FFD700;
+        }
+
+        button {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #8B0000;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            border: 2px solid #FF8C00;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #FFA500, #FFD700);
+        }
+
+        .link-section {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .link-section p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #FFD700;
+        }
+
+        .generated-link {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-weight: bold;
+            border: 2px solid #FFD700;
+        }
+
+        .social-share {
+            margin: 20px 0;
+        }
+
+        .social-share p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #FFD700;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 2px solid #FFD700;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+            background: #FFD700;
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .interface {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #FFD700;
+        }
+
+        .diya {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            color: #FFD700;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        .system-share-btn {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            border: 2px solid #388E3C;
+            margin-top: 15px;
+            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .system-share-btn:hover {
+            background: linear-gradient(to right, #45a049, #4CAF50);
+        }
+
+        /* Advertisement Styles */
+        .ad-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        .ad-banner {
+            max-width: 100%;
+            margin: 10px auto;
+            text-align: center;
+        }
+
+        .ad-native {
+            width: 100%;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .ad-popunder {
+            display: none; /* Popunder ads are hidden by default */
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .image-container img {
+                max-width: 250px;
+            }
+            
+            button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .image-container::before, .image-container::after {
+                font-size: 30px;
+            }
+            
+            .ad-banner {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .image-container img {
+                max-width: 200px;
+            }
+            
+            .social-icons a {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .social-icons img {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .image-container::before, .image-container::after {
+                font-size: 24px;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+            }
+            
+            .ad-banner {
+                max-width: 100%;
+            }
+        }
+    </style>
+    
+    <!-- Adsterra Popunder Ads -->
+    <script type='text/javascript' src='//pl27621827.revenuecpmgate.com/87/0b/32/870b32db2b16586f46e1a95641fadadf.js'></script>
+    
+    <!-- Adsterra Social Bar Ads -->
+    <script type='text/javascript' src='//pl27621804.revenuecpmgate.com/44/7d/a4/447da4e7044f493e964079bdb2d62fe8.js'></script>
+</head>
+<body>
+    <!-- Adsterra Banner Ads -->
+    <div class="ad-container">
+        <div class="ad-banner">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : 'e2b89ce91379f1dbc1ed676a7df5b203',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/e2b89ce91379f1dbc1ed676a7df5b203/invoke.js"></script>
+        </div>
+    </div>
+
+    <!-- Fireworks and flowers will be generated here by JavaScript -->
+    
+    <div class="container">
+        <!-- Sender Interface -->
+        <div id="sender-interface" class="interface active">
+            <h1>दशहरा और नवरात्रि की शुभकामनाएं</h1>
+            
+            <div class="message">
+                अपने परिवार और दोस्तों को दशहरा और नवरात्रि की शुभकामनाएं भेजें
+            </div>
+            
+            <!-- Adsterra Native Banner Ads -->
+            <div class="ad-native">
+                <script async="async" data-cfasync="false" src="//pl27621815.revenuecpmgate.com/18f309d46b7f1db4430af2d9b21bf182/invoke.js"></script>
+                <div id="container-18f309d46b7f1db4430af2d9b21bf182"></div>
+            </div>
+            
+            <div class="image-container">
+                <img src="Durga_maa.gif" alt="दुर्गा माँ" id="durga-image">
+            </div>
+            
+            <div class="input-section">
+                <p style="color: #FFD700; font-size: 1.3rem;">लिंक जनरेट करके अपने परिवार के सदस्य को भेजें</p>
+                <input type="text" id="sender-name" placeholder="आपका नाम दर्ज करें">
+                <button id="generate-link">लिंक जनरेट करें</button>
+            </div>
+            
+            <div id="sender-link-section" class="link-section">
+                <p>आपका लिंक तैयार है:</p>
+                <div class="generated-link" id="sender-generated-link"></div>
+                <button id="copy-link">लिंक कॉपी करें</button>
+                
+                <div class="social-share">
+                    <p>सोशल मीडिया पर शेयर करें:</p>
+                    <div class="social-icons">
+                        <a href="#" id="whatsapp-share">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMjVEMzU2IiBkPSJNNDE0Ljk5IDk3LjA2YTExNy45MSAxMTcuOTEgMCAwMC04My4zMi0zNC4zNkMyNTMuMzQgMzcuMTUgMTk5LjM4IDY1IDcxLjA3IDE0Mi41NGEyMjUuNjMgMjI1LjYzIDAgMDAtMzIuMjkgMjcuNzQgMTE3LjY2IDExNy42NiAwIDAwLTM0LjM2IDgzLjMyYzAgMzIuNjIgOC4zMiA2Mi44IDI0LjkyIDg5LjUybC0xNi4zMiA4My4zMiA4NS42NC0xNy40NGEyMTQuNzkgMjE0Ljc5IDAgMDAxMDguOTQgNTcuNzRjMTE3LjkgMCAyMTMuODQtOTUuOTQgMjEzLjg0LTIxMy44NCAwLTU3LjEtMjIuMTItMTA5LjktNjIuMi0xNTAuMnpNMjU2LjY2IDQwOS4xYy00MC44MSAwLTc5LjEtMTIuNDktMTEwLjkyLTM2LjY0bC04LjMyLTQuOTgtNzkuMSAxNi4zMiAxNi42NC04MC4xNi00Lkt4LjMyYTc5LjEgNzkuMSAwIDAxLTI0LjkyLTU5LjcyYzAtNDMuNDcgMzUuMzk3OC44NiA3OC44Ni03OC44NiAyMS4wOCAwIDQxLjE2IDguMzIgNTYuOTIgMjQuOTIgMzUuMzggMzUuMzggMzUuMzggOTIuODggMCAxMjguMjYtMTUuNzQgMTYuNjQtMzUuOCAyNC45NC01Ni45NCAyNC45NHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjU2LjY2IDIwMy4xYy0xMi40OSAwLTI0LjkyIDQuOTgtMzQuMzYgMTQuNDItMTkuMTYgMTkuMTYtMTkuMTYgNDkuNDggMCA2OC42NCA5LjQ0IDkuNDQgMjEuODYgMTQuNDIgMzQuMzYgMTQuNDIgMTIuNDkgMCAyNC45Mi00Ljk4IDM0LjM2LTE0LjQyIDkuNDQtOS40NCAxNC40Mi0yMS44NiAxNC40Mi0zNC4zNiAwLTEyLjQ5LTQuOTgtMjQuOTItMTQuNDItMzQuMzYtOS40NC05LjQ0LTIxLjg2LTE0LjQyLTM0LjM2LTE0LjQyeiIvPjwvc3ZnPg==" alt="WhatsApp">
+                        </a>
+                        <a href="#" id="facebook-share">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMTg3N0YyIiBkPSJNNDgwIDI1NkMwIDM3My42IDMwMi45IDQ2NCAxNzYgNDY0VjI5OGgtNjRWMTkyaDY0di03MGMwLTU4IDM4LTExMiAxMTItMTEyaDgwdjY0aC04MGMtMTggMC0zMiAxNC0zMiAzMnY2NGg5NnY2NEgxNzZ2MTY2aDgwVjQ2NEMzMDIuOSA0NjQgNDgwIDM3My42IDQ4MCAyNTZ6Ii8+PC9zdmc+" alt="Facebook">
+                        </a>
+                        <a href="#" id="twitter-share">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMWQ5OWY0IiBkPSJNNDU5LjM3IDE1MS43MTZjLjMyNSA0LjU0OC4zMjUgOS4wOTcuMzI1IDEzLjY0NSAwIDEzOC43Mi0xMDUuNTgzIDI5OC41NTgtMjk4LjU1OCAyOTguNTU4LTU5LjQ1MiAwLTExNC42OC0xNy4yMTktMTYxLjEzNy00Ny4xMDYgOC40NDcuOTc0IDE2LjU2OCAxLjI5OSAyNS4zNCAxLjI5OSA0OS4wNTUgMCA5NC4yMTMtMTYuNTY4IDEzMC4yNzQtNDQuODMyLTQ2LjEzMi0uOTc1LTg0Ljc5Mi0zMS4xODgtOTguMTEyLTcyLjc3MiA2LjQ5OC45NzQgMTIuOTk1IDEuNjI0IDE5LjgxOCAxLjYyNCA5LjQyMSAwIDE4Ljg0My0xLjI5OSAyNy42MTQtMy41NzMtNDguMDgxLTkuNzQ3LTg0LjE0My01MS45OC04NC4xNDMtMTAyLjk4NXYtMS4yOTljMTMuOTY5IDcuNzk3IDMwLjIxNCAxMi42NyA0Ny40MzEgMTMuMzE1LTI4LjI2NC0xOC44NDMtNDYuNzgxLTUxLjAwNS00Ni43ODEtODcuMjMxIDAtMTkuNDkyIDUuMTk3LTM3LjM2IDE0LjI5NC01Mi45NTQgNTEuNjU1IDYzLjY3NSAxMjkuMyAxMDUuMjU4IDIxNi4zNjUgMTA5LjgwNy0xLjYyNC03Ljc5Ny0yLjU5OS0xNS45MTgtMi41OTktMjQuMDQgMC01Ny44MjggNDYuNzgyLTEwNC45MzQgMTA0LjkzNC0xMDQuOTM0IDMwLjIxMyAwIDU3LjUwMiAxMi42NyA3Ni42NyAzMy4xMzcgMjMuNzE1LTQuNTQ4IDQ2LjQ1Ni0xMy4zMTUgNjYuODc5LTI1LjM0LTcuNzkgMjQuMzY3LTI0LjM2NiA0NC44MzMtNDYuMTMyIDU3LjgyNyAyMS4xMTctMi4yNzMgNDEuNTg0LTguMTIyIDYwLjQyNi0xNi4yNDMtMTQuMjkyIDIwLjc5MS0zMi4xNjEgMzkuMzA4LTUyLjYyOCA1NC4yMzd6Ii8+PC9zdmc+" alt="Twitter">
+                        </a>
+                        <a href="#" id="telegram-share">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48cGF0aCBmaWxsPSIjMjA5NUU5IiBkPSJNMjQ2LjggNDQuNEMyMTEuNCAzNi4yIDE3Mi4yIDMyIDEyOC44IDMyIDc0LjQgMzIgMTkuNiA0My44IDAgMTExLjJjMCA0NC42IDI2LjUgODcuMSA3OS45IDEwNi43IDI2LjUgMTAgMzkuOCA0My4yIDQ2LjIgNjQgMy4zIDEwLjcgMjEuMiAxNS4zIDMxLjUgNy44IDcuNy01LjIgMjAuMy0xNy4zIDMxLjUtMjUuNiA0NC41LTMzLjMgNDkuMi05My44IDcxLjMtMTM0IDguNS0xNS44IDE5LjgtMjguNCA0My44LTI4LjQgMzIgMCA0Ni41IDE2LjQgNDYuNSA0Ni41IDAgMzUuMi0xNi4yIDY3LjgtNDAgOTAuNS0yNi41IDI0LjMtNTguMiAzOC43LTkzIDM4LjctMjYuNSAwLTQ4LjUtNy40LTY4LjUtMjIuMi0yMS4yLTE1LjgtMzEuNS0zOC43LTMxLjUtNjQuMyAwLTIxLjIgOC41LTQwLjMgMjUuNi01OC4yIDguNS04LjUgMTAtMjMuOCAzLjMtMzQuNi0xMC43LTE3LjMtMjEuMi00Ni41LTIxLjItNjQuMyAwLTE5LjggOC41LTM4LjcgMjUuNi01My4yIDIxLjItMTcuMyA1My0yNS42IDg1LjEtMjUuNiAzMiAwIDUzLjIgOC41IDc0LjQgMjUuNiAxOS44IDE1LjggMjkuOCAzOCAyOS44IDY0IDAgMjEuMi04LjUgNDAuMy0yNS42IDU4LjItMTAuNyAxMC43LTE1LjggMjkuOC0xMC43IDQ2LjUgNS4zIDE1LjggMTUuOCAzMS41IDMxLjUgNDIuNCA1My4yIDM0LjYgODUuMSA3MiA4NS4xIDEzNCAwIDUzLjItNDIuNCA5My44LTg1LjEgMTA2LjctMzguNyAxMi43LTEwMC4zIDIxLjItMTYwIDMuMy0xMi43LTIuMS0yMS4yLTEwLjctMjEuMi0yMS4yIDAtMTAuNyA4LjUtMTkuOCAxOS44LTIxLjIgNTMuMi0xMCA5Ny44LTE1LjggMTIyLjItNDIuNCAxNS44LTE3LjMgMjEuMi00MC4zIDI1LjItNjQgMC0zMi0xMC01My4yLTM4LjctNzQuNC0yMS4yLTE3LjMtNTMuMi0yNS42LTg1LjEtMjUuNnoiLz48L3N2Zz4=" alt="Telegram">
+                        </a>
+                    </div>
+                    <button id="system-share" class="system-share-btn">📱 अन्य ऐप्स पर शेयर करें</button>
+                </div>
+            </div>
+            
+            <div class="diya">🪔</div>
+        </div>
+        
+        <!-- Receiver Interface -->
+        <div id="receiver-interface" class="interface">
+            <div class="message" id="receiver-message"></div>
+            
+            <div class="image-container">
+                <img src="Durga_maa.gif" alt="दुर्गा माँ" id="durga-image-receiver">
+            </div>
+            
+            <div class="message">
+                आपको दशहरा और नवरात्रि की हार्दिक शुभकामनाएं! अब आप भी अपने प्रियजनों को शुभकामनाएं भेज सकते हैं
+            </div>
+            
+            <div class="input-section">
+                <p style="color: #FFD700; font-size: 1.3rem;">लिंक जनरेट करके अपने परिवार के सदस्य को भेजें</p>
+                <input type="text" id="receiver-name" placeholder="आपका नाम दर्ज करें">
+                <button id="generate-link-receiver">लिंक जनरेट करें</button>
+            </div>
+            
+            <div id="receiver-link-section" class="link-section">
+                <p>आपका लिंक तैयार है:</p>
+                <div class="generated-link" id="receiver-generated-link"></div>
+                <button id="copy-link-receiver">लिंक कॉपी करें</button>
+                
+                <div class="social-share">
+                    <p>सोशल मीडिया पर शेयर करें:</p>
+                    <div class="social-icons">
+                        <a href="#" id="whatsapp-share-receiver">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMjVEMzU2IiBkPSJNNDE0Ljk5IDk3LjA2YTExNy45MSAxMTcuOTEgMCAwMC04My4zMi0zNC4zNkMyNTMuMzQgMzcuMTUgMTk5LjM4IDY1IDcxLjA3IDE0Mi41NGEyMjUuNjMgMjI1LjYzIDAgMDAtMzIuMjkgMjcuNzQgMTE3LjY2IDExNy42NiAwIDAwLTM0LjM2IDgzLjMyYzAgMzIuNjIgOC4zMiA2Mi44IDI0LjkyIDg5LjUybC0xNi4zMgg4My4zMiA4NS42NC0xNy40NGEyMTQuNzkgMjE0Ljc5IDAgMDAxMDguOTQgNTcuNzRjMTE3LjkgMCAyMTMuODQtOTUuOTQgMjEzLjg0LTIxMy44NCAwLTU3LjEtMjIuMTItMTA5LjktNjIuMi0xNTAuMnpNMjU2LjY2IDQwOS4xYy00MC44MSAwLTc5LjEtMTIuNDktMTEwLjkyLTM2LjY0bC04LjMyLTQuOTgtNzkuMSAxNi4zMiAxNi42NC04MC4xNi00Lkt4LjMyYTc5LjEgNzkuMSAwIDAxLTI0LjkyLTU5LjcyYzAtNDMuNDcgMzUuMzk3OC44NiA3OC44Ni03OC44NiAyMS4wOCAwIDQxLjE2IDguMzIgNTYuOTIgMjQuOTIgMzUuMzggMzUuMzggMzUuMzggOTIuODggMCAxMjguMjYtMTUuNzQgMTYuNjQtMzUuOCAyNC45NC01Ni45NCAyNC45NHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjU2LjY2IDIwMy4xYy0xMi40OSAwLTI0LjkyIDQuOTgtMzQuMzYgMTQuNDItMTkuMTYgMTkuMTYtMTkuMTYgNDkuNDggMCA2OC42NCA5LjQ0IDkuNDQgMjEuODYgMTQuNDIgMzQuMzYgMTQuNDIgMTIuNDkgMCAyNC45Mi00Ljk4IDM0LjM2LTE0LjQyIDkuNDQtOS40NCAxNC40Mi0yMS44NiAxNC40Mi0zNC4zNiAwLTEyLjQ5LTQuOTgtMjQuOTItMTQuNDItMzQuMzYtOS40NC05LjQ0LTIxLjg2LTE0LjQyLTM0LjM2LTE0LjQyeiIvPjwvc3ZnPg==" alt="WhatsApp">
+                        </a>
+                        <a href="#" id="facebook-share-receiver">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMTg3N0YyIiBkPSJNNDgwIDI1NkMwIDM3My42IDMwMi45IDQ2NCAxNzYgNDY0VjI5OGgtNjRWMTkyaDY0di03MGMwLTU4IDM4LTExMiAxMTItMTEyaDgwdjY0aC04MGMtMTggMC0zMiAxNC0zMiAzMnY2NGg5NnY2NEgxNzZ2MTY2aDgwVjQ2NEMzMDIuOSA0NjQgNDgwIDM3My42IDQ4MCAyNTZ6Ii8+PC9zdmc+" alt="Facebook">
+                        </a>
+                        <a href="#" id="twitter-share-receiver">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMWQ5OWY0IiBkPSJNNDU5LjM3IDE1MS43MTZjLjMyNSA0LjU0OC4zMjUgOS4wOTcuMzI1IDEzLjY0NSAwIDEzOC43Mi0xMDUuNTgzIDI5OC41NTgtMjk4LjU1OCAyOTguNTU4LTU5LjQ1MiAwLTExNC42OC0xNy4yMTktMTYxLjEzNy00Ny4xMDYgOC40NDcuOTc0IDE2LjU2OCAxLjI5OSAyNS4zNCAxLjI5OSA0OS4wNTUgMCA5NC4yMTMtMTYuNTY4IDEzMC4yNzQtNDQuODMyLTQ2LjEzMi0uOTc1LTg0Ljc5Mi0zMS4xODgtOTguMTEyLTcyLjc3MiA2LjQ5OC45NzQgMTIuOTk1IDEuNjI0IDE5LjgxOCAxLjYyNCA5LjQyMSAwIDE4Ljg0My0xLjI5OSAyNy42MTQtMy41NzMtNDguMDgxLTkuNzQ3LTg0LjE0My01MS45OC04NC4xNDMtMTAyLjk4NXYtMS4yOTljMTMuOTY5IDcuNzk3IDMwLjIxNCAxMi42NyA0Ny40MzEgMTMuMzE1LTI4LjI2NC0xOC44NDMtNDYuNzgxLTUxLjAwNS00Ni43ODEtODcuMjMxIDAtMTkuNDkyIDUuMTk3LTM3LjM2IDE0LjI5NC01Mi45NTQgNTEuNjU1IDYzLjY3NSAxMjkuMyAxMDUuMjU4IDIxNi4zNjUgMTA5LjgwNy0xLjYyNC03Ljc5Ny0yLjU5OS0xNS45MTgtMi41OTktMjQuMDQgMC01Ny44MjggNDYuNzgyLTEwNC45MzQgMTA0LjkzNC0xMDQuOTM0IDMwLjIxMyAwIDU3LjUwMiAxMi42NyA3Ni42NyAzMy4xMzcgMjMuNzE1LTQuNTQ4IDQ2LjQ1Ni0xMy4zMTUgNjYuODc5LTI1LjM0LTcuNzkgMjQuMzY3LTI0LjM2NiA0NC44MzMtNDYuMTMyIDU3LjgyNyAyMS4xMTctMi4yNzMgNDEuNTg0LTguMTIyIDYwLjQyNi0xNi4yNDMtMTQuMjkyIDIwLjc5MS0zMi4xNjEgMzkuMzA4LTUyLjYyOCA1NC4yMzd6Ii8+PC9zdmc+" alt="Twitter">
+                        </a>
+                        <a href="#" id="telegram-share-receiver">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48cGF0aCBmaWxsPSIjMjA5NUU5IiBkPSJNMjQ2LjggNDQuNEMyMTEuNCAzNi4yIDE3Mi4yIDMyIDEyOC44IDMyIDc0LjQgMzIgMTkuNiA0My44IDAgMTExLjJjMCA0NC42IDI2LjUgODcuMSA3OS45IDEwNi43IDI2LjUgMTAgMzkuOCA0My4yIDQ2LjIgNjQgMy4zIDEwLjcgMjEuMiAxNS4zIDMxLjUgNy44IDcuNy01LjIgMjAuMy0xNy4zIDMxLjUtMjUuNiA0NC41LTMzLjMgNDkuMi05My44IDcxLjMtMTM0IDguNS0xNS44IDE5LjgtMjguNCA0My44LTI4LjQgMzIgMCA0Ni41IDE2LjQgNDYuNSA0Ni41IDAgMzUuMi0xNi4yIDY3LjgtNDAgOTAuNS0yNi41IDI0LjMtNTguMiAzOC43LTkzIDM4LjctMjYuNSAwLTQ4LjUtNy40LTY4LjUtMjIuMi0yMS4yLTE1LjgtMzEuNS0zOC43LTMxLjUtNjQuMyAwLTIxLjIgOC41LTQwLjMgMjUuNi01OC4yIDguNS04LjUgMTAtMjMuOCAzLjMtMzQuNi0xMC43LTE3LjMtMjEuMi00Ni41LTIxLjItNjQuMyAwLTE5LjggOC41LTM4LjcgMjUuNi01My4yIDIxLjItMTcuMyA1My0yNS42IDg1LjEtMjUuNiAzMiAwIDUzLjIgOC41IDc0LjQgMjUuNiAxOS44IDE1LjggMjkuOCAzOCAyOS44IDY0IDAgMjEuMi04LjUgNDAuMy0yNS42IDU4LjItMTAuNyAxMC43LTE1LjggMjkuOC0xMC43IDQ2LjUgNS4zIDE1LjggMTUuOCAzMS41IDMxLjUgNDIuNCA1My4yIDM0LjYgODUuMSA3MiA4NS4xIDEzNCAwIDUzLjItNDIuNCA5My44LTg1LjEgMTA2LjctMzguNyAxMi43LTEwMC4zIDIxLjItMTYwIDMuMy0xMi43LTIuMS0yMS4yLTEwLjctMjEuMi0yMS4yIDAtMTAuNyA4LjUtMTkuOCAxOS44LTIxLjIgNTMuMi0xMCA5Ny44LTE1LjggMTIyLjItNDIuNCAxNS44LTE3LjMgMjEuMi00MC4zIDIxLjItNjQgMC0zMi0xMC01My4yLTM4LjctNzQuNC0yMS4yLTE3LjMtNTMuMi0yNS42LTg1LjEtMjUuNnoiLz48L3N2Zz4=" alt="Telegram">
+                        </a>
+                    </div>
+                    <button id="system-share-receiver" class="system-share-btn">📱 अन्य ऐप्स पर शेयर करें</button>
+                </div>
+            </div>
+            
+            <div class="diya">🪔</div>
+        </div>
+    </div>
+
+    <!-- Adsterra Banner Ads (Bottom) -->
+    <div class="ad-container">
+        <div class="ad-banner">
+            <!-- Same banner ad code can be placed here for bottom placement -->
+        </div>
+    </div>
+
+    <!-- Monetag Multitag Ads -->
+    <div class="ad-container">
+        <div class="ad-banner">
+            <script src="https://fpyf8.com/88/tag.min.js" data-zone="173382" async data-cfasync="false"></script>
+        </div>
+    </div>
+
+    <script>
+        // Create fireworks effect
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // Random color
+            const colors = ['#FFD700', '#FFA500', '#FF8C00', '#FF4500', '#DC143C'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            firework.style.backgroundColor = color;
+            firework.style.boxShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
+            
+            document.body.appendChild(firework);
+            
+            // Animate the firework
+            let size = 5;
+            const grow = setInterval(() => {
+                size += 2;
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                firework.style.opacity = 1 - (size / 50);
+                
+                if (size > 50) {
+                    clearInterval(grow);
+                    firework.remove();
+                }
+            }, 30);
+        }
+        
+        // Create falling flowers effect
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerHTML = '🌸';
+            
+            // Random position and properties
+            const startX = Math.random() * window.innerWidth;
+            const rotation = Math.random() * 360;
+            const duration = 5 + Math.random() * 10;
+            
+            flower.style.left = `${startX}px`;
+            flower.style.top = '-50px';
+            flower.style.transform = `rotate(${rotation}deg)`;
+            flower.style.fontSize = `${15 + Math.random() * 20}px`;
+            
+            document.body.appendChild(flower);
+            
+            // Animate the flower falling
+            let y = -50;
+            const fall = setInterval(() => {
+                y += 2;
+                const sway = Math.sin(y / 20) * 20;
+                flower.style.top = `${y}px`;
+                flower.style.left = `${startX + sway}px`;
+                flower.style.transform = `rotate(${rotation + y}deg)`;
+                
+                if (y > window.innerHeight) {
+                    clearInterval(fall);
+                    flower.remove();
+                }
+            }, 30);
+        }
+        
+        // Generate fireworks and flowers periodically - 4 TIMES MORE FREQUENT
+        setInterval(createFirework, 125); // Changed from 500 to 125
+        setInterval(createFlower, 75); // Changed from 300 to 75
+        
+        // Check URL parameters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('sender');
+            
+            if (senderName) {
+                // Show receiver interface
+                document.getElementById('sender-interface').classList.remove('active');
+                document.getElementById('receiver-interface').classList.add('active');
+                
+                // Set receiver message
+                document.getElementById('receiver-message').textContent = 
+                    `${senderName} की तरफ से दशहरा और नवरात्रि की शुभकामनाएं`;
+                    
+                // Increase effects for receiver - 4 TIMES MORE FREQUENT
+                setInterval(createFirework, 50); // Changed from 200 to 50
+                setInterval(createFlower, 37.5); // Changed from 150 to 37.5
+            } else {
+                // Show sender interface
+                document.getElementById('sender-interface').classList.add('active');
+                document.getElementById('receiver-interface').classList.remove('active');
+            }
+        });
+
+        // Sender interface functionality
+        document.getElementById('generate-link').addEventListener('click', function() {
+            const senderName = document.getElementById('sender-name').value.trim();
+            
+            if (senderName === '') {
+                alert('कृपया अपना नाम दर्ज करें');
+                return;
+            }
+            
+            // Generate unique link with sender name
+            const baseUrl = window.location.href.split('?')[0];
+            const shareableLink = `${baseUrl}?sender=${encodeURIComponent(senderName)}`;
+            
+            document.getElementById('sender-generated-link').textContent = shareableLink;
+            document.getElementById('sender-link-section').style.display = 'block';
+            
+            // Set up social sharing
+            setupSocialSharing(shareableLink, 'sender');
+            
+            // Create celebration effects - 4 TIMES MORE
+            for(let i = 0; i < 80; i++) { // Changed from 20 to 80
+                setTimeout(createFirework, i * 25); // Changed from 100 to 25
+                setTimeout(createFlower, i * 25); // Changed from 100 to 25
+            }
+        });
+
+        // Receiver interface functionality
+        document.getElementById('generate-link-receiver').addEventListener('click', function() {
+            const receiverName = document.getElementById('receiver-name').value.trim();
+            
+            if (receiverName === '') {
+                alert('कृपया अपना नाम दर्ज करें');
+                return;
+            }
+            
+            // Generate unique link with receiver name
+            const baseUrl = window.location.href.split('?')[0];
+            const shareableLink = `${baseUrl}?sender=${encodeURIComponent(receiverName)}`;
+            
+            document.getElementById('receiver-generated-link').textContent = shareableLink;
+            document.getElementById('receiver-link-section').style.display = 'block';
+            
+            // Set up social sharing
+            setupSocialSharing(shareableLink, 'receiver');
+            
+            // Create celebration effects - 4 TIMES MORE
+            for(let i = 0; i < 80; i++) { // Changed from 20 to 80
+                setTimeout(createFirework, i * 25); // Changed from 100 to 25
+                setTimeout(createFlower, i * 25); // Changed from 100 to 25
+            }
+        });
+
+        // Copy link functionality
+        document.getElementById('copy-link').addEventListener('click', function() {
+            copyToClipboard(document.getElementById('sender-generated-link').textContent);
+        });
+
+        document.getElementById('copy-link-receiver').addEventListener('click', function() {
+            copyToClipboard(document.getElementById('receiver-generated-link').textContent);
+        });
+
+        // System share functionality
+        document.getElementById('system-share').addEventListener('click', function() {
+            shareViaSystem(document.getElementById('sender-generated-link').textContent, 'sender');
+        });
+
+        document.getElementById('system-share-receiver').addEventListener('click', function() {
+            shareViaSystem(document.getElementById('receiver-generated-link').textContent, 'receiver');
+        });
+
+        // Function to copy text to clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('लिंक कॉपी हो गया है!');
+            }, function(err) {
+                console.error('कॉपी करने में त्रुटि: ', err);
+            });
+        }
+
+        // Function to set up social sharing
+        function setupSocialSharing(link, type) {
+            const message = 'दशहरा और नवरात्रि की शुभकामनाएं! इस लिंक पर जाकर अपनी शुभकामनाएं प्राप्त करें: ';
+            
+            // WhatsApp sharing
+            document.getElementById(`whatsapp-share${type === 'sender' ? '' : '-receiver'}`).href = 
+                `https://wa.me/?text=${encodeURIComponent(message + link)}`;
+            
+            // Facebook sharing
+            document.getElementById(`facebook-share${type === 'sender' ? '' : '-receiver'}`).href = 
+                `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
+            
+            // Twitter sharing
+            document.getElementById(`twitter-share${type === 'sender' ? '' : '-receiver'}`).href = 
+                `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(link)}`;
+            
+            // Telegram sharing
+            document.getElementById(`telegram-share${type === 'sender' ? '' : '-receiver'}`).href = 
+                `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(message)}`;
+        }
+
+        // Function to share via system share API
+        function shareViaSystem(link, type) {
+            const senderName = type === 'sender' ? 
+                document.getElementById('sender-name').value.trim() : 
+                document.getElementById('receiver-name').value.trim();
+                
+            const message = `${senderName} की तरफ से दशहरा और नवरात्रि की शुभकामनाएं! इस लिंक पर जाकर अपनी शुभकामनाएं प्राप्त करें: ${link}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'दशहरा और नवरात्रि की शुभकामनाएं',
+                    text: message,
+                    url: link,
+                })
+                .then(() => console.log('सफलतापूर्वक शेयर किया गया'))
+                .catch((error) => console.log('शेयरिंग में त्रुटि', error));
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                alert('आपके ब्राउज़र में सिस्टम शेयर सपोर्ट नहीं है। कृपया लिंक को मैन्युअल कॉपी करें।');
+            }
+        }
+    </script>
+</body>
+</html>
